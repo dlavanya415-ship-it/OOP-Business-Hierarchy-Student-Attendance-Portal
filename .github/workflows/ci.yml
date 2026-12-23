@@ -1,0 +1,36 @@
+name: Java 21 Attendance Portal CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+jobs:
+  verify:
+    name: Test and Package (Java 21)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: java-attendance-portal
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21 with Maven cache
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+          cache-dependency-path: java-attendance-portal/pom.xml
+
+      - name: Run JUnit 5 test suite
+        run: mvn -B test
+
+      - name: Package executable JAR
+        run: mvn -B -DskipTests package
+
+      - name: Smoke-run packaged Student Attendance Portal
+        run: java -jar target/student-attendance-portal-1.0.0.jar config/attendance.properties "Computer Science" 1 25

@@ -1,0 +1,6 @@
+{
+  "name": "Student Attendance Portal",
+  "description": "Java 21 Maven OOP Business Hierarchy project and interactive workbench for evaluating, filtering, summarizing, and paginating 45,000 polymorphic student attendance records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
